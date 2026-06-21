@@ -1,0 +1,7 @@
+package.json
+package-lock.json
+test-results/
+screenshots/
+node_modules/
+reports/
+.github/
