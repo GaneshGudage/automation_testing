@@ -31,6 +31,7 @@ test('API Test post', async ({ request }) => {
 
 test('API put Test', async ({ request }) => {
   const response = await request.put('https://automationexercise.com/api/updateAccount',{
+    data:{
     name: 'John Doe',
     email: 'john.doe@example.com',
     password: 'password123',
@@ -48,6 +49,7 @@ test('API put Test', async ({ request }) => {
     state: 'NY',
     city: 'New York',
     mobile_number: '+1234567890'
+    }
   });
   await expect(response.status()).toBe(200);
   console.log(await response.json());
@@ -66,4 +68,11 @@ test('API Post again Test', async ({ request }) => {
 //   expect(text).toContain('Blue Top');
   console.log(await response.json());
 
+});
+
+test('API_get_Test', async ({ request }) => {
+  const response = await request.get('https://api.restful-api.dev/collections');
+  await expect(response.status()).toBe(403)
+
+  const text = await response.text();
 });
