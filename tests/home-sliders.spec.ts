@@ -1,24 +1,18 @@
-import { test, expect, Locator } from '@playwright/test';
-import homepage from '../pages/home.page';
+import { test } from '@playwright/test';
+import { EcommercePage } from '../pages/EcommercePage';
 
+test.beforeEach(async ({ page }) => {
+  await page.goto('https://automationpracticehubapp.netlify.app/');
+  await page.getByPlaceholder('Admin').fill('Admin');
+  await page.getByPlaceholder('Hello@123').fill('Hello@123');
+  await page.getByRole('button', { name: 'Sign In' }).click();
 
-test('Home page contains only three sliders', async ({ page }) => {
-  const homePage = new homepage(page, 'http://practice.automationtesting.in/');
-  await homePage.verifySliders(
-  );
-});
-test('test_arivels', async ({ page }) => {
-  const homePage = new homepage(page, 'http://practice.automationtesting.in/');
-  await homePage.arrivals();
-
-});
-
-test('test_clickable_image_add_to_basket', async ({ page }) => {
-  const homePage = new homepage(page, 'http://practice.automationtesting.in/');
-  await homePage.clickable_image_test();
+test('Automation_practice', async ({ page }) => {
+  const homePage = new EcommercePage(page);
+  await homePage.loginAndAddToWishlist();
+  await homePage.VerifyWishlistandaddtocart();
+  await homePage.Verifycartandcheckout();
+  await page.close();
 });
 
-test('test_verify_the_discription_of_the_product', async ({ page }) => {
-  const homePage = new homepage(page, 'http://practice.automationtesting.in/');
-  await homePage.verify_the_discription_of_the_product();
-}); 
+});

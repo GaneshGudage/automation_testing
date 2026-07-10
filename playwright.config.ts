@@ -6,7 +6,7 @@ const config: PlaywrightTestConfig = {
     headless: true,
     viewport: { width: 1280, height: 720 }
   },
-  testDir: 'tests'
+  testDir: './tests'
 };
 
 export default config;
